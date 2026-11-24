@@ -2,12 +2,14 @@
 import React, { act } from 'react'
 import { createRoot } from 'react-dom/client'
 import Resume from '../src/sections/Resume.jsx'
+import About from '../src/sections/About.jsx'
 import portfolioData from '../data/portfolioData.json'
 import { onEvent, ASK_EVENT } from '../src/lib/assistantEvents.js'
 const root=createRoot(document.querySelector('#root'))
 const asks=[]
+const navigations=[]
 onEvent(ASK_EVENT, question => asks.push(question))
-await act(async()=>root.render(React.createElement(Resume)))
+await act(async()=>root.render(React.createElement(React.Fragment,null,React.createElement(Resume),React.createElement(About,{onNavigate:(...args)=>navigations.push(args)}))))
 const buttons=[...document.querySelectorAll('.experience-track[aria-label="Career timeline"] .experience-selector')]
 if(buttons.length!==3) throw Error(`expected 3 role selectors, got ${buttons.length}`)
 await act(async()=>buttons[1].click())
@@ -44,4 +46,18 @@ if(!document.querySelector('.skills-context h4')?.textContent.includes(portfolio
 if(!document.querySelector('.skill-group[data-skill-group="ai_ml"].is-active')) throw Error('hovered skill preview did not highlight its category')
 await act(async()=>hoverNode.dispatchEvent(new document.defaultView.MouseEvent('pointerout',{bubbles:true,relatedTarget:document.body})))
 if(!document.querySelector('.skills-context h4')?.textContent.includes(portfolioData.skills.languages[0])) throw Error('leaving a hover preview did not restore the selected skill')
+const proofPoints=[...document.querySelectorAll('.about-proof-link')]
+if(proofPoints.length!==3) throw Error(`expected 3 proof points, got ${proofPoints.length}`)
+const principles=[...document.querySelectorAll('.about-principle-link')]
+if(principles.length!==3) throw Error(`expected 3 engineering principles, got ${principles.length}`)
+await act(async()=>proofPoints[0].click())
+if(navigations.at(-1)?.[0]!=='resume'||navigations.at(-1)?.[1]!=='mphasis-senior') throw Error('Mphasis proof point navigated to the wrong anchor')
+await act(async()=>proofPoints[2].click())
+if(navigations.at(-1)?.[0]!=='portfolio'||navigations.at(-1)?.[1]!=='epc-south-west') throw Error('EPC proof point navigated to the wrong project')
+for(const [index,id] of ['docchat','superops','promptops'].entries()) {
+  await act(async()=>principles[index].click())
+  if(navigations.at(-1)?.[0]!=='portfolio'||navigations.at(-1)?.[1]!==id) throw Error(`engineering principle ${id} navigated to the wrong project`)
+}
+if(document.querySelector('.about-project-grid')) throw Error('repeated project summary grid should be removed from Overview')
+if(!document.querySelector('.about-personal-note')) throw Error('compact personal note is missing')
 </script>

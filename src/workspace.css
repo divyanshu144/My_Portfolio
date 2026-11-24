@@ -209,6 +209,7 @@ main.workspace-main { display: block; width: auto; max-width: 1344px; margin: 0 
 .system-open { display: flex; width: 100%; justify-content: space-between; align-items: center; color: var(--accent); font: 10px var(--mono); padding: 14px 20px; border-top: 1px solid var(--border); }
 .system-open:hover { background: #a8bfff08; }
 .workspace .about-journey { border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); padding: 28px 0; }
+.workspace .about-journey { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 .workspace .about-milestone { padding: 0 32px; }
 .workspace .about-milestone:first-child { padding-left: 0; }
 .workspace .about-milestone strong { display: block; font: 32px/1.2 var(--ff-poppins); color: var(--text-primary); letter-spacing: -1px; }
@@ -217,6 +218,27 @@ main.workspace-main { display: block; width: auto; max-width: 1344px; margin: 0 
 .workspace .about-section-heading { margin-bottom: 23px; }
 .workspace .about-section-heading h3 { font-size: 30px; margin-top: 10px; letter-spacing: -1px; }
 .workspace .about-section-note { font: 10px var(--mono); }
+.workspace .about-proof-grid, .workspace .about-principles-grid { list-style: none; padding: 0; margin: 0; display: grid; gap: 12px; }
+.workspace .about-proof-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.workspace .about-proof-link, .workspace .about-principle-link { width: 100%; height: 100%; text-align: left; color: inherit; font: inherit; border: 1px solid var(--border); background: linear-gradient(145deg, #121923, #0c1118); border-radius: 7px; cursor: pointer; transition: transform .22s ease, border-color .22s ease, background .22s ease; }
+.workspace .about-proof-link { position: relative; display: flex; flex-direction: column; align-items: flex-start; padding: 23px 24px 25px; min-height: 192px; }
+.workspace .about-proof-value { color: var(--cyan); font: 36px/1.1 var(--ff-poppins); letter-spacing: -1.5px; }
+.workspace .about-proof-label { margin-top: 10px; font: 500 14px var(--ff-poppins); color: var(--text-primary); }
+.workspace .about-proof-detail { margin-top: 9px; max-width: 38ch; color: var(--text-muted); font-size: 11px; line-height: 1.8; }
+.workspace .about-proof-arrow { position: absolute; top: 19px; right: 20px; color: var(--text-muted); font: 13px var(--mono); transition: color .2s ease, transform .2s ease; }
+.workspace .about-principles-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.workspace .about-principle-link { display: flex; flex-direction: column; align-items: flex-start; padding: 22px; min-height: 190px; }
+.workspace .about-principle-project { color: var(--cyan); font: 9px var(--mono); text-transform: uppercase; letter-spacing: .8px; }
+.workspace .about-principle-link h4 { margin-top: 25px; font-size: 16px; font-weight: 500; }
+.workspace .about-principle-link p { margin-top: 9px; color: var(--text-muted); font-size: 11px; line-height: 1.8; }
+.workspace :is(.about-proof-link, .about-principle-link):is(:hover, :focus-visible) { transform: translateY(-3px); border-color: #62d5df78; background: linear-gradient(145deg, #15202b, #101720); }
+.workspace .about-proof-link:focus-visible, .workspace .about-principle-link:focus-visible { outline: 2px solid var(--cyan); outline-offset: 3px; }
+.workspace .about-proof-link:is(:hover, :focus-visible) .about-proof-arrow { color: var(--cyan); transform: translate(2px, -2px); }
+.workspace .about-personal-note { display: flex; align-items: flex-start; gap: 17px; border-top: 1px solid var(--border); padding: 23px 2px 0; max-width: 780px; }
+.workspace .about-personal-mark { color: var(--accent); font-size: 19px; line-height: 1; }
+.workspace .about-personal-note .about-eyebrow { margin: 0 0 7px; }
+.workspace .about-personal-note h3 { font: 500 15px var(--ff-poppins); }
+.workspace .about-personal-note div > p:last-child { color: var(--text-muted); font-size: 11px; line-height: 1.8; margin-top: 5px; }
 .workspace .about-project-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
 .workspace .about-project-grid li:last-child { grid-column: auto; }
 .workspace .about-project-grid li:first-child { grid-column: span 2; }
@@ -536,6 +558,10 @@ main.workspace-main { display: block; width: auto; max-width: 1344px; margin: 0 
   .workspace .about-milestone h3 { font-size: 10px; line-height: 1.6; }
   .workspace .about-milestone p { font-size: 8px; }
   .workspace .about-section-heading h3 { font-size: 26px; }
+  .workspace .about-proof-grid, .workspace .about-principles-grid { grid-template-columns: 1fr; }
+  .workspace .about-proof-link { min-height: 0; padding: 21px; }
+  .workspace .about-principle-link { min-height: 0; padding: 21px; }
+  .workspace .about-principle-link h4 { margin-top: 16px; }
   .workspace .about-project-grid, .workspace .about-approach-grid { grid-template-columns: minmax(0, 1fr); }
   .workspace .about-project-grid li:first-child, .workspace .about-project-grid li:last-child { grid-column: auto; }
   .workspace .about-project { min-height: 0; }

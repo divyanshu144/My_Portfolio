@@ -3,13 +3,11 @@ import { useAmbient } from '../components/useAmbient'
 import SystemMap from '../components/SystemMap'
 import portfolioData from '../../data/portfolioData.json'
 
-const { about, aboutCards, projects } = portfolioData
+const { about } = portfolioData
 
 const About = ({ onNavigate }) => {
   const heroRef = useRef(null)
-  const projectGridRef = useRef(null)
   useAmbient(heroRef)
-  useAmbient(projectGridRef, '.about-project')
 
   return (
   <div className="about-layout">
@@ -39,35 +37,41 @@ const About = ({ onNavigate }) => {
       ))}
     </section>
 
-    <section className="about-work" aria-labelledby="about-work-title">
+    <section className="about-proof" aria-labelledby="about-proof-title">
       <div className="about-section-heading">
-        <div><p className="about-eyebrow">01 / Selected systems</p><h3 id="about-work-title">Built for the real world.</h3></div>
-        <span className="about-section-note">Explore the code <span aria-hidden="true">↗</span></span>
+        <div><p className="about-eyebrow">01 / Measurable outcomes</p><h3 id="about-proof-title">Work with visible impact.</h3></div>
       </div>
-      <ul className="about-project-grid" ref={projectGridRef}>
-        {about.projects.map(({ name, icon, label, text }) => (
-          <li key={name}>
-            <a className="about-project ambient-anim" href={projects.find((project) => project.name === name)?.repo} target="_blank" rel="noreferrer" aria-label={`${name}: ${label} (GitHub, opens in a new tab)`}>
-              <span className="about-project-icon"><ion-icon name={icon} aria-hidden="true" /></span>
-              <div><span className="about-project-name">{name}</span><h4>{label}</h4><p>{text}</p></div>
-              <span className="about-project-arrow" aria-hidden="true">↗</span>
-            </a>
+      <ul className="about-proof-grid">
+        {about.proofPoints.map(({ value, label, detail, tab, anchor }) => (
+          <li key={label}>
+            <button className="about-proof-link" onClick={() => onNavigate(tab, anchor)}>
+              <span className="about-proof-value">{value}</span>
+              <span className="about-proof-label">{label}</span>
+              <span className="about-proof-detail">{detail}</span>
+              <span className="about-proof-arrow" aria-hidden="true">↗</span>
+            </button>
           </li>
         ))}
       </ul>
     </section>
 
-    <section aria-labelledby="about-approach-title">
-      <div className="about-section-heading"><div><p className="about-eyebrow">02 / Engineering philosophy</p><h3 id="about-approach-title">How I work. How I unwind.</h3></div></div>
-      <ul className="about-approach-grid">
-        {aboutCards.map(({ title, text, icon }, index) => (
-          <li className={`about-approach-card${index === 2 ? ' about-personal-card' : ''}`} key={title}>
-            <img src={`/assets/vcard/${icon}.svg`} alt="" width="28" height="28" />
-            <div><h4>{title}</h4><p>{text}</p></div>
+    <section className="about-principles" aria-labelledby="about-principles-title">
+      <div className="about-section-heading"><div><p className="about-eyebrow">02 / Engineering principles</p><h3 id="about-principles-title">Thoughtful systems, end to end.</h3></div></div>
+      <ul className="about-principles-grid">
+        {about.principles.map(({ title, project, text, anchor }) => (
+          <li key={title}>
+            <button className="about-principle-link" onClick={() => onNavigate('portfolio', anchor)}>
+              <span className="about-principle-project">{project} <span aria-hidden="true">↗</span></span>
+              <h4>{title}</h4><p>{text}</p>
+            </button>
           </li>
         ))}
       </ul>
     </section>
+    <aside className="about-personal-note" aria-label={about.personalNote.title}>
+      <span className="about-personal-mark" aria-hidden="true">✳</span>
+      <div><p className="about-eyebrow">A little beyond the work</p><h3>{about.personalNote.title}</h3><p>{about.personalNote.text}</p></div>
+    </aside>
   </div>
   )
 }

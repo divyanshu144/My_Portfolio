@@ -36,63 +36,56 @@
         "value": "MSc",
         "label": "Statistical Data Science",
         "detail": "University of Exeter"
-      },
-      {
-        "value": "1.8M",
-        "label": "Housing energy records",
-        "detail": "Analysed in my EPC dissertation"
       }
     ],
-    "projects": [
+    "proofPoints": [
       {
-        "name": "DocChat",
-        "icon": "document-text-outline",
-        "label": "Find answers in your sources",
-        "text": "PDFs, YouTube and web pages, with citations and grounding checks."
+        "value": "40%",
+        "label": "Faster API responses",
+        "detail": "Collapsed redundant banking platform calls into one aggregate response per screen.",
+        "tab": "resume",
+        "anchor": "mphasis-senior"
       },
       {
-        "name": "JobFit",
-        "icon": "briefcase-outline",
-        "label": "Navigate the job search",
-        "text": "Job discovery, fit analysis and tailored application documents."
+        "value": "35%",
+        "label": "Lower database load",
+        "detail": "Reduced load on the banking platform through the same API change.",
+        "tab": "resume",
+        "anchor": "mphasis-senior"
       },
       {
-        "name": "SuperOps",
-        "icon": "storefront-outline",
-        "label": "Run a shop through chat",
-        "text": "Inventory, billing and customer credit, directly in Telegram."
-      },
-      {
-        "name": "JARVIS",
-        "icon": "mic-outline",
-        "label": "Give the Mac a voice",
-        "text": "Voice, memory and tools with permissions for sensitive actions."
-      },
-      {
-        "name": "EPC South West",
-        "icon": "analytics-outline",
-        "label": "Understand housing energy",
-        "text": "A reproducible pipeline for policy analysis and predictive modelling."
+        "value": "1.8M+",
+        "label": "EPC records analysed",
+        "detail": "South West England housing energy data studied in my MSc dissertation.",
+        "tab": "portfolio",
+        "anchor": "epc-south-west"
       }
-    ]
-  },
-  "aboutCards": [
-    {
-      "title": "The details behind the demo",
-      "icon": "icon-dev",
-      "text": "I spend time on what happens after a model responds: checking its output, saving progress, recovering from failures and deciding which actions need permission. In SuperOps, the model chooses tools; code handles the money and stock calculations."
-    },
-    {
-      "title": "Making changes measurable",
-      "icon": "icon-design",
-      "text": "I built PromptOps to compare prompt versions, inspect failures and catch regressions. In DocChat, I also work on retrieval evaluation and inference benchmarks, looking at answer quality, latency and cost together."
-    },
-    {
+    ],
+    "principles": [
+      {
+        "title": "Ground answers in sources",
+        "project": "DocChat",
+        "text": "Citations and grounding checks connect each answer to the material it uses.",
+        "anchor": "docchat"
+      },
+      {
+        "title": "Keep agent actions bounded",
+        "project": "SuperOps",
+        "text": "The model selects tools; code handles money and stock calculations.",
+        "anchor": "superops"
+      },
+      {
+        "title": "Measure changes against evidence",
+        "project": "PromptOps + DocChat",
+        "text": "Compare prompt versions, inspect failures and evaluate retrieval, latency and cost.",
+        "anchor": "promptops"
+      }
+    ],
+    "personalNote": {
       "title": "Away from the keyboard",
-      "icon": "icon-app",
       "text": "Outside engineering, I read, play guitar and go to the gym. I also work part time as a barista at Starbucks, with badminton and table tennis now and then."
     }
-  ],
+  },
   "avatarFacts": [
     "Built JobFit with six specialist agents and per-call cost tracking.",
     "MSc Statistical Data Science, University of Exeter (Merit).",
